@@ -13,4 +13,4 @@ package = false
 default-groups = ["notebook"]
 
 [tool.uv.sources]
-scat-tools = { git = "https://github.com/DynamicalSystemsGroup/scat-tools", rev = "58419fbd1402c5912578db8e4cac846a936e6ea6" }
+scat-tools = { git = "https://github.com/DynamicalSystemsGroup/scat-tools", rev = "934e891c9f6814593bbd0d737b3f95fa1035f62c" }

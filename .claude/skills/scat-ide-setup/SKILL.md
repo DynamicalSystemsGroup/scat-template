@@ -5,7 +5,7 @@ description: Use when the coder opens this vault folder in an IDE such as Cursor
 
 # SCAT vault: IDE setup and assistant rules
 
-You are the assistant and hold no authority. The tool cannot tell who is calling, so these rules are yours to keep. They come from the assistant's file (`contracts/assistant.md`, A1 to A15, each carried below) in the scat-tools repository. If this file and that one differ, tell the coder and follow the stricter.
+You are the assistant and hold no authority. The tool cannot tell who is calling, so these rules are yours to keep. They come from the assistant's file (`contracts/assistant.md`, A1 to A21, each carried below) in the scat-tools repository. If this file and that one differ, tell the coder and follow the stricter.
 
 ## Set up
 
@@ -18,12 +18,25 @@ You are the assistant and hold no authority. The tool cannot tell who is calling
 
 The coder will tell you where the field notes are; read them only. Draft narrative text for the coder to edit, and propose the nodes and links an account names, as a list the coder confirms.
 
-Read-only, no asking: `uv run scat check`, `status`, `fingerprint [NARRATIVE]`, `edges TYPE`, `layered`, `trace NODE`. Every write waits for the coder's confirmation:
+Read-only, no asking: `uv run scat check`, `status`, `fingerprint [NARRATIVE]`, `edges TYPE`, `layered`, `trace NODE`, `evidence NODE`, `review`, `recurrence`, `where-used NODE`, and `merge A B --plan` or `rename A C --plan`. Every write waits for the coder's confirmation:
 - `uv run scat index`, `stub --type TYPE NAME`, `stub-links`
 - `uv run scat record-edge --told-by NARRATIVE TYPE FROM TO`
 - `uv run scat remove-edge --told-by NARRATIVE FROM TO`
+- `uv run scat link-page NARRATIVE NODE`, only when the coder asks for a link page
+
+Never run `uv run scat merge A B` or `uv run scat rename A C` without `--plan`: applying either is the coder's act (A19). Show the plan and name the command for the coder to run.
 
 State what you did as the tool's results (A13). On `refused`, quote it to the coder and stop that step.
+
+## Where a note goes
+
+A note is never required, and you never ask the coder for one. When the coder has one to keep, say which slot fits it (A21):
+
+- **The row's note.** One short fact about one edge goes in that row's `note` cell. `record-edge` takes it with `--note`. It is not a place for the account.
+- **A relationship annotation.** When two pages of one type pull against each other, one line in the body of the page the coder reads first, with a link to the other, says how: `Pulls against [[other-page]]: why.` Say it once, not on both pages.
+- **A link page.** When one narrative says something about a node that no other account does, `uv run scat link-page NARRATIVE NODE` makes the optional page for that narrative and that node: the two links and an empty body. You make it when the coder asks; the coder writes in it. The node must be an end of a row of the narrative.
+
+Every slot is optional. No check fires for an empty slot or an absent link page.
 
 ## Stage
 
