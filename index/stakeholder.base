@@ -1,10 +1,10 @@
 filters:
   and:
-    - note.type == "group"
+    - note.type == "stakeholder"
     - '!file.inFolder("templates")'
 views:
   - type: table
-    name: Groups
+    name: Stakeholders
     order:
       - file.name
       - title

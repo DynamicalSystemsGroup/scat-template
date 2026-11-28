@@ -1,3 +1,5 @@
 # Attribution mode: disallowed here. To choose another, write "required" or "optional"; the planning guide explains each.
 attribution = "disallowed"
-stakeholder_group_cap = 6
+
+[caps]
+stakeholder = 6
