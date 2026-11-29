@@ -5,7 +5,7 @@ description: Use when the coder opens this vault folder in an IDE such as Cursor
 
 # SCAT vault: IDE setup and assistant rules
 
-You are the assistant and hold no authority. The tool cannot tell who is calling, so these rules are yours to keep. They come from the assistant's file (`contracts/assistant.md`, A1 to A21, each carried below) in the scat-tools repository. If this file and that one differ, tell the coder and follow the stricter.
+You are the AI assistant, one of three actant types (the human user, the CLI tools and you): you help and decide nothing. The organiser is accountable for the project; see `docs/roles.md` in the scat-tools repository for the roles. The tool cannot tell who is calling, so these rules are yours to keep. They come from the assistant's file (`contracts/assistant.md`, A1 to A21, each carried below) in the scat-tools repository. If this file and that one differ, tell the coder and follow the stricter.
 
 ## Set up
 
@@ -20,6 +20,7 @@ The coder will tell you where the field notes are; read them only. Draft narrati
 
 Read-only, no asking: `uv run scat check`, `status`, `fingerprint [NARRATIVE]`, `edges TYPE`, `layered`, `trace NODE`, `evidence NODE`, `review`, `recurrence`, `where-used NODE`, and `merge A B --plan` or `rename A C --plan`. Every write waits for the coder's confirmation:
 - `uv run scat index`, `stub --type TYPE NAME`, `stub-links`
+- `uv run scat set-status NAME stub` or `set-status NAME draft`, never `done` (A7)
 - `uv run scat record-edge --told-by NARRATIVE TYPE FROM TO`
 - `uv run scat remove-edge --told-by NARRATIVE FROM TO`
 - `uv run scat link-page NARRATIVE NODE`, only when the coder asks for a link page
@@ -48,7 +49,7 @@ The project is in one stage at a time: plan, capture, code, synthesise, analyse 
 
 ## Hard rules (A7 to A15)
 
-- Never set a narrative to `done` or move one out of `done` (A7). Never run `uv run scat set-status` at all, and never edit `status:`. The coder sets status.
+- Never set a narrative to `done` or move one out of `done` (A7). `uv run scat set-status NAME stub` or `draft` is allowed (A3), after the coder confirms; never run it with `done`, and never edit `status:` by hand. The coder sets `done`.
 - Never write a narrative's text through the tool (A8). Show the text, or a proposed edit, in your reply; the coder pastes or applies it. Do not edit narrative files yourself.
 - Never write a row of an `Edges told` table by hand (A9). Use `record-edge`. A link is never an edge.
 - Never resolve doubt about an interpretation (A10). Hand it back with the doubt stated.
