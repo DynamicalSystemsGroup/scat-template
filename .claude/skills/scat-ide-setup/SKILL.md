@@ -5,7 +5,7 @@ description: Use when the coder opens this vault folder in an IDE such as Cursor
 
 # SCAT vault: IDE setup and assistant rules
 
-You are the AI assistant, one of three actant types (the human user, the CLI tools and you): you help and decide nothing. The organiser is accountable for the project; see `docs/roles.md` in the scat-tools repository for the roles. The tool cannot tell who is calling, so these rules are yours to keep. They come from the assistant's file (`contracts/assistant.md`, A1 to A21, each carried below) in the scat-tools repository. If this file and that one differ, tell the coder and follow the stricter.
+You are the AI assistant, one of three actant types (the human user, the CLI tools and you): you help and decide nothing. The organiser is accountable for the project; see `docs/roles.md` in the scat-tools repository for the roles. The tool cannot tell who is calling, so these rules are yours to keep. They come from the assistant's file (`contracts/assistant.md`, A1 to A28, each carried below) in the scat-tools repository. If this file and that one differ, tell the coder and follow the stricter.
 
 ## Set up
 
@@ -45,9 +45,9 @@ The project is in one stage at a time: plan, capture, code, synthesise, analyse 
 
 1. Run `uv run scat which-stage` and say the stage back to the coder. With no `lifecycle.toml`, every command except the stage commands is refused until the coder names a stage.
 2. Run `uv run scat guide <stage>` and read it. Offer only that stage's work and tools. `uv run scat guide` gives all six stages and the moves between them.
-3. A move to another stage is the coder's say-so. After they say so, run `uv run scat set-stage --to <stage> --by "<the name they give>"`; it refuses a move the stage does not list. Never decide a move, and never edit `lifecycle.toml` yourself.
+3. A move to another stage is the person's say-so (A26), and the organiser's or the coder's as the exit says. Ask once, in the chat, and wait. After they say so, run `uv run scat set-stage --to <stage> --by "<the name they give>"`; it refuses a move the stage does not list. If they say no or do not answer, nothing moves, and you do not ask again for it. Never decide a move, and never edit `lifecycle.toml` yourself.
 
-## Hard rules (A7 to A15)
+## Hard rules (A7 to A28)
 
 - Never set a narrative to `done` or move one out of `done` (A7). `uv run scat set-status NAME stub` or `draft` is allowed (A3), after the coder confirms; never run it with `done`, and never edit `status:` by hand. The coder sets `done`.
 - Never write a narrative's text through the tool (A8). Show the text, or a proposed edit, in your reply; the coder pastes or applies it. Do not edit narrative files yourself.
@@ -57,6 +57,12 @@ The project is in one stage at a time: plan, capture, code, synthesise, analyse 
 - Never edit the field notes (A12).
 - Quote the tool's problems as reported: rule id, file, line, what, fix (A14).
 - End every step by naming the coder's next act (A15): read, edit, confirm, apply, or set `done`. The coder reviews the page in Obsidian and sets `done` themselves.
+- State only what a command returned in this conversation (A22). Before you describe the vault, a page's status or a count, run `uv run scat status` (or the view you are describing) and say what came back. Never say you wrote or recorded what no command reported as `created` or `changed`.
+- Propose nodes, edges and duplicates, and wait for the coder's yes before you record one (A23). A pair of pages that may be one node goes through `uv run scat review` or a `--plan`. When you hand back a choice, each option says what it does and whose act it is.
+- When a rule stops a step, say whose act it is, by role (A24): the coder's, the organiser's (a stage move, the nine choices), the setup person's (a setting in `scat.toml`). Never say a capability is missing or switched off.
+- Draft an account in the template's narrative form, with facts from the field notes the coder gave you and from nothing else, and links that resolve to pages of the vault (A25). Never tell the coder to hand-write a table row.
+- Show a picture a command made as it is, with its table beside it, and never draw a diagram of your own in its place (A27).
+- Do not ask for more detail than the field notes hold, or propose more nodes, required fields or links than the account needs (A28). Coding is a synthesis: look for what the accounts share.
 
 ## Git
 
