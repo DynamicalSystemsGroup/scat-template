@@ -4,7 +4,7 @@ kind: scenario
 status: done
 title: "False start and clean restart"
 description: "Notes on the false start, the halt, the rollback and the clean restart of this project."
-timeframe: past
+claim_type: actual
 ---
 
 Facilitator's notes, as told.

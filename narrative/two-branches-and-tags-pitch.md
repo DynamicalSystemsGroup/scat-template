@@ -4,7 +4,7 @@ kind: architecture
 status: done
 title: "Two branches and tags pitch"
 description: "The pitch that two branches and archive tags give approved work, a safe rollback and kept findings."
-timeframe: future
+claim_type: hypothetical
 ---
 
 Pitch notes, as given.

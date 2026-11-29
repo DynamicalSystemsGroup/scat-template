@@ -4,7 +4,7 @@ kind: scenario
 status: done
 title: "Notes at a Chatham House session"
 description: "Notes on how stories are told and noted when no individual may be identifiable, and the conflict that surfaced."
-timeframe: mixed
+claim_type: unclassified
 ---
 
 Facilitator's notes, as told. Source: the mission.

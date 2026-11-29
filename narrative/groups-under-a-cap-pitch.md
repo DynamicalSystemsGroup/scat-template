@@ -4,7 +4,7 @@ kind: architecture
 status: done
 title: "Stakeholders under a cap pitch"
 description: "The pitch that people enter the data as stakeholders, clustered to fit a cap set for each instance."
-timeframe: future
+claim_type: hypothetical
 ---
 
 Pitch notes, as given. Source: the mission.
