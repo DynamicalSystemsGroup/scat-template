@@ -2140,7 +2140,7 @@ wheels = [
 [[package]]
 name = "scat-tools"
 version = "0.1.0"
-source = { git = "https://github.com/DynamicalSystemsGroup/scat-tools?rev=00f4f1f73d1e96e9c8fce556e1fbade1d71bd187#00f4f1f73d1e96e9c8fce556e1fbade1d71bd187" }
+source = { git = "https://github.com/DynamicalSystemsGroup/scat-tools?rev=1a69a17fde10336542874f43f96e26c6c5a6dc1b#1a69a17fde10336542874f43f96e26c6c5a6dc1b" }
 dependencies = [
     { name = "pydantic" },
     { name = "pyyaml" },
@@ -2171,7 +2171,7 @@ notebook = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "scat-tools", extras = ["draw"], git = "https://github.com/DynamicalSystemsGroup/scat-tools?rev=00f4f1f73d1e96e9c8fce556e1fbade1d71bd187" }]
+requires-dist = [{ name = "scat-tools", extras = ["draw"], git = "https://github.com/DynamicalSystemsGroup/scat-tools?rev=1a69a17fde10336542874f43f96e26c6c5a6dc1b" }]
 
 [package.metadata.requires-dev]
 notebook = [

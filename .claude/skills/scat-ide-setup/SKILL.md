@@ -40,11 +40,11 @@ Every slot is optional. No check fires for an empty slot or an absent link page.
 
 ## Stage
 
-The project is in one stage at a time: plan, capture, code, analyse or report. A stage is not a page's status. Here the stage is advisory: no server refuses a call, so keeping to it is yours.
+The project is in one stage at a time: plan, capture, code, synthesise, analyse or report. A stage is not a page's status. The stage is in `lifecycle.toml` at the vault root, and the `scat` command enforces it: a command the stage does not offer is refused, with nothing changed, and the refusal says which stages offer it. Relay a refusal in full; never work around it.
 
-1. Ask the coder which stage the project is in. If `lifecycle.toml` exists at the vault root, read its `stage` and say it back to the coder. The file needs one line, `stage = "code"`; `set_by` (who named the stage) is optional.
-2. Run `uv run scat guide <stage>` and read it. Offer only that stage's work and tools. `uv run scat guide` gives all five stages and the moves between them.
-3. A move to another stage is the coder's say-so. Where `lifecycle.toml` exists, the coder edits it (or runs the server's `set_stage`, if they have one). Never decide a move, and never edit `lifecycle.toml` yourself.
+1. Run `uv run scat which-stage` and say the stage back to the coder. With no `lifecycle.toml`, every command except the stage commands is refused until the coder names a stage.
+2. Run `uv run scat guide <stage>` and read it. Offer only that stage's work and tools. `uv run scat guide` gives all six stages and the moves between them.
+3. A move to another stage is the coder's say-so. After they say so, run `uv run scat set-stage --to <stage> --by "<the name they give>"`; it refuses a move the stage does not list. Never decide a move, and never edit `lifecycle.toml` yourself.
 
 ## Hard rules (A7 to A15)
 
