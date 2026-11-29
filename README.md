@@ -1,8 +1,10 @@
 # scat-template
 
-**Start here: step 1.** Type every command below in Terminal.
+Stage: plan. Done by: setup person.
 
-## 1. Create your repository (keep it private)
+Type every command below in Terminal.
+
+## Create your repository (keep it private)
 
 Your discussions are your data, so make your repository **private**. Pick one path.
 
@@ -20,7 +22,7 @@ git clone <the address of your new repository>
 cd my-vault
 ```
 
-## 2. Set up
+## Set up
 
 You need a Mac with `git`. Install `uv` once (it fetches Python 3.12 itself):
 
@@ -34,7 +36,7 @@ Open a new Terminal window, go to your folder (`cd my-vault`), and run the one s
 uv sync
 ```
 
-## 3. Take your first step
+## Take your first step
 
 Check the vault:
 
@@ -57,7 +59,7 @@ Each command has a twin in the REPL, such as `scat_tools.status()`.
 
 `analysis.ipynb` shows the vault's views: each narrative's fingerprint, the edge tables, the layered view and traces. It writes nothing into your pages. Open it with `uv run jupyter lab analysis.ipynb` and choose **Run > Run All Cells**.
 
-## 4. Open it in Obsidian
+## Open it in Obsidian
 
 After cloning, open Obsidian (version 1.9 or later, which the index pages need), choose **Open folder as vault**, and pick the cloned folder (`my-vault`). Create pages with `scat stub`, which refuses a bad name and says why. The guides show how.
 
