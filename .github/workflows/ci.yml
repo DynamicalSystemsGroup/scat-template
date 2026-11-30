@@ -15,6 +15,16 @@ jobs:
       - run: uv run scat check
       - name: Run the analysis notebook top to bottom
         run: uv run jupyter nbconvert --to notebook --execute analysis.ipynb --output-dir "$RUNNER_TEMP/nb"
+      - name: The executed notebook has its pictures and no failed cell
+        run: |
+          python3 - "$RUNNER_TEMP/nb/analysis.ipynb" <<'PY'
+          import json, sys
+          outputs = [o for c in json.load(open(sys.argv[1]))["cells"] for o in c.get("outputs", [])]
+          errors = [o["evalue"] for o in outputs if o["output_type"] == "error"]
+          pictures = sum(1 for o in outputs if "image/png" in o.get("data", {}) or "image/svg+xml" in o.get("data", {}))
+          print(f"{pictures} pictures, {len(errors)} failed outputs")
+          sys.exit(1 if errors or not pictures else 0)
+          PY
       - name: Render the executed notebook as HTML
         if: always()
         run: |

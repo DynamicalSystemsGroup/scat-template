@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -2140,7 +2140,7 @@ wheels = [
 [[package]]
 name = "scat-tools"
 version = "0.1.0"
-source = { git = "https://github.com/DynamicalSystemsGroup/scat-tools?rev=5fa5588d91bddf7d3ea4d2635ca3da8299a11acd#5fa5588d91bddf7d3ea4d2635ca3da8299a11acd" }
+source = { git = "https://github.com/DynamicalSystemsGroup/scat-tools?rev=ad496dd3e97484f1431f747db55ee07b2004fd0f#ad496dd3e97484f1431f747db55ee07b2004fd0f" }
 dependencies = [
     { name = "pydantic" },
     { name = "pyyaml" },
@@ -2156,7 +2156,6 @@ draw = [
 name = "scat-vault"
 version = "0.0.0"
 source = { virtual = "." }
-default-groups = ["notebook"]
 dependencies = [
     { name = "scat-tools", extra = ["draw"] },
 ]
@@ -2171,7 +2170,7 @@ notebook = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "scat-tools", extras = ["draw"], git = "https://github.com/DynamicalSystemsGroup/scat-tools?rev=5fa5588d91bddf7d3ea4d2635ca3da8299a11acd" }]
+requires-dist = [{ name = "scat-tools", extras = ["draw"], git = "https://github.com/DynamicalSystemsGroup/scat-tools?rev=ad496dd3e97484f1431f747db55ee07b2004fd0f" }]
 
 [package.metadata.requires-dev]
 notebook = [
