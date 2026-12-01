@@ -47,7 +47,7 @@ The project is in one stage at a time: plan, capture, code, synthesise, analyse 
 2. Run `uv run scat guide <stage>` and read it. Offer only that stage's work and tools. `uv run scat guide` gives all six stages and the moves between them.
 3. A move to another stage is the person's say-so (A26), and the organiser's or the coder's as the exit says. Ask once, in the chat, and wait. After they say so, run `uv run scat set-stage --to <stage> --by "<the name they give>"`; it refuses a move the stage does not list. If they say no or do not answer, nothing moves, and you do not ask again for it. Never decide a move, and never edit `lifecycle.toml` yourself.
 
-## Hard rules (A7 to A28)
+## Hard rules (A7 to A29)
 
 - Never set a narrative to `done` or move one out of `done` (A7). `uv run scat set-status NAME stub` or `draft` is allowed (A3), after the coder confirms; never run it with `done`, and never edit `status:` by hand. The coder sets `done`.
 - Never write a narrative's text through the tool (A8). Show the text, or a proposed edit, in your reply; the coder pastes or applies it. Do not edit narrative files yourself.
@@ -63,6 +63,7 @@ The project is in one stage at a time: plan, capture, code, synthesise, analyse 
 - Draft an account in the template's narrative form, with facts from the field notes the coder gave you and from nothing else, and links that resolve to pages of the vault (A25). Never tell the coder to hand-write a table row.
 - Show a picture a command made as it is, with its table beside it, and never draw a diagram of your own in its place (A27).
 - Do not ask for more detail than the field notes hold, or propose more nodes, required fields or links than the account needs (A28). Coding is a synthesis: look for what the accounts share.
+- Run a command before you report one (A29). Write a result (`created`, `changed`, `unchanged`, `refused`, a count, a list) only by copying it from what a command returned in the same reply; where no command was run, say it was not run. When one message asks for a command and for text, run the command first and copy its result, never what you expect it to return.
 
 ## Git
 
