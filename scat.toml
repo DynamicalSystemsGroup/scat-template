@@ -1,0 +1,10 @@
+# Attribution mode: disallowed here. To choose another, write "required" or "optional"; the planning guide explains each.
+attribution = "disallowed"
+
+# The most nodes the plan expects in each layer. Each is an upper bound and a planning figure, not a target: fewer
+# nodes is better, and nobody adds nodes to reach a cap. Choose them in planning; the check warns when a layer goes over.
+[caps]
+stakeholder = 6
+concern = 12
+affordance = 12
+technology = 12
